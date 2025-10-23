@@ -1,81 +1,35 @@
+# Bio Next Genomics — Demo Project
 
-# Bio Next Genomics — פרויקט דמו לסדנת הייטק
-
-פרויקט קטן המציג **Frontend** ו-**Backend** עם תיעוד מלא, כדי לשמש בסיס לתרגולים עם Git/GitHub.
-המטרה היא לאפשר לסטודנטים לבצע שינויים (פיצ'רים, באגים, בדיקות) ולדחוף Pull Requests.
+This repository contains a small **Full-Stack bioinformatics demo project**, designed to illustrate a typical modern web application structure with both a **FastAPI backend** and a **vanilla HTML/CSS/JavaScript frontend**.
 
 ---
 
-## מה הפרויקט עושה?
+## Overview
 
-- **Backend (FastAPI)**: מספק API קטן המדמה שירות ביואינפורמטי:
-  - `/api/genes?q=...` — חיפוש בגנים מדוגמים (BRCA1, TP53 וכו').
-  - `/api/analyze` — ניתוח רצף DNA: אחוז GC, Reverse-Complement, וחיפוש ORF ארוך ביותר (נאיבי).
-  - `/api/jobs` (GET/POST) — יצירה ורשימה של "עבודות" ניתוח (לצורך תרגול מודל נתונים/סטטוסים).
-- **Frontend (HTML/CSS/JS)**: ממשק דפדפן פשוט שמבצע קריאות ל-API, מציג תוצאות חיפוש וניתוח.
+**Bio Next Genomics** simulates a simple bioinformatics service that allows users to:
 
-> כל הקוד מלווה בהערות כדי שיהיה נוח להרחיב ולהתאים במהלך הסדנה.
+- **Search for genes** from a mock dataset (e.g., BRCA1, TP53, EGFR)
+- **Analyze DNA sequences**, including:
+  - GC content percentage
+  - Reverse complement
+  - Naive longest ORF (Open Reading Frame) detection
+- **Manage analysis jobs**, stored in memory
 
----
-
-## איך מריצים?
-
-### דרישות מוקדמות
-- Python 3.9+ מותקן.
-- אין צורך ב-Node.js — הפרונטאנד סטטי ומוגש ע"י `http.server`.
-
-### הוראות ריצה מקומית
-
-1) וירטואלית והתקנות:
-```bash
-cd backend
-python -m venv .venv
-# Windows: .venv\Scripts\activate
-# macOS/Linux:
-source .venv/bin/activate
-
-pip install -r requirements.txt
-```
-
-2) הפעלת השרת (ברירת מחדל: `http://localhost:8000`):
-```bash
-uvicorn app:app --reload --port 8000
-```
-
-3) הפעלת הפרונטאנד (שרת סטטי בפורט 5173):
-```bash
-cd ../frontend
-# פותח שרת סטטי מקומי
-python -m http.server 5173
-```
-
-4) גלישה ליישום:
-- פתחו בדפדפן: `http://localhost:5173`
-- ודאו שה-API נגיש ב- `http://localhost:8000`
-- ניתן לשנות כתובת API דרך הקונסול:
-  ```js
-  localStorage.setItem("api_base", "http://localhost:8000");
-  ```
-
-### בדיקות יחידה ל-Backend
-```bash
-cd backend
-pytest
-```
+The project is fully documented and easy to extend.
 
 ---
 
-## מבנה תיקיות
+## Project Structure
 
 ```
 bio-next-genomics-demo/
 ├─ backend/
-│  ├─ app.py                # קוד FastAPI עם תיעוד מפורט
+│  ├─ app.py                # FastAPI backend with detailed docstrings
 │  ├─ requirements.txt
 │  ├─ data/
-│  │  └─ mock_genes.json    # נתוני דמה לחיפוש גנים
+│  │  └─ mock_genes.json    # Sample gene metadata
 │  └─ tests/
-│     └─ test_app.py        # בדיקות לדוגמא (pytest)
+│     └─ test_app.py        # Example unit tests (pytest)
 └─ frontend/
    ├─ index.html
    ├─ style.css
@@ -84,54 +38,97 @@ bio-next-genomics-demo/
 
 ---
 
-## רעיונות לתרגילים/שינויים לסטודנטים
+## Backend Setup (FastAPI)
 
-1. **Frontend**
-   - הוסיפו הצגת טבלת ORFs עם צבעים/גרף.
-   - טיפול בשגיאות נוח יותר (Toasts / banner).
-   - החלפת שפת ממשק (i18n).
-   - הוספת דפדוף/מיון לרשימת הגנים.
+### Requirements
+- Python 3.9+
+- No database or external dependencies are required.
 
-2. **Backend**
-   - תמיכה ב-ORFs בשלושת המסגרות שלילי (Reverse Strand).
-   - הוספת מסד נתונים אמיתי (SQLite) במקום זיכרון.
-   - הוספת עמוד `GET /api/jobs/{id}` וסטטוס `running`.
-   - קריאת קבצי FASTA (העלאה/ניתוח).
+### Installation
 
-3. **DevOps**
-   - הוספת Dockerfile ו-`docker-compose.yml`.
-   - CI בעזרת GitHub Actions (בדיקות אוטומטיות).
+```bash
+cd backend
+python -m venv .venv
+# Activate virtual environment:
+#   Windows: .venv\Scripts\activate
+#   macOS/Linux: source .venv/bin/activate
 
-4. **בדיקות**
-   - כיסוי בדיקות לפונקציות העזר: `gc_content`, `reverse_complement`, `longest_orf`.
+pip install -r requirements.txt
+```
 
----
+### Run the API
 
-## זרימת עבודה עם Git/GitHub
+```bash
+uvicorn app:app --reload --port 8000
+```
 
-1. **Fork** לריפו המרכזי (או יצירת ארגון "Bio Next Genomics").
-2. **Clone** למחשב מקומי:
-   ```bash
-   git clone <URL של הריפו>
-   ```
-3. יצירת ענף חדש לכל משימה:
-   ```bash
-   git checkout -b feature/add-orf-table
-   ```
-4. ביצוע שינויים, הקפדה על הודעות קומיט ברורות:
-   ```bash
-   git add .
-   git commit -m "feat(frontend): טבלת ORFs בסיסית"
-   ```
-5. **Push** ופתיחת **Pull Request**. וודאו שמתבצעות בדיקות אוטומטיות.
-6. ביצוע Code Review הדדי, עד למיזוג.
+The API will be available at:  
+➡️ http://localhost:8000  
+Interactive API documentation:  
+➡️ http://localhost:8000/docs
 
 ---
 
-## טיפים פדגוגיים
+## Frontend Setup (Static HTML/JS)
 
-- שמרו על פיצ'רים קטנים עם דרישות ברורות.
-- בקשו מהסטודנטים לכתוב Docstrings ולהוסיף הערות.
-- עודדו שימוש ב-`Issues` ותיאוג עם `labels` (good first issue, bug, enhancement).
+The frontend is a lightweight static web page that communicates with the API.
 
-בהצלחה בסדנה!
+### Run locally
+
+```bash
+cd frontend
+python -m http.server 5173
+```
+
+Open your browser at:  
+➡️ http://localhost:5173
+
+> The frontend expects the API to run on `http://localhost:8000`.  
+> To change it, open the browser console and set:
+> ```js
+> localStorage.setItem("api_base", "http://localhost:8000");
+> ```
+
+---
+
+## Unit Tests
+
+Run backend tests using **pytest**:
+
+```bash
+cd backend
+pytest
+```
+
+---
+
+## Example API Endpoints
+
+| Endpoint | Method | Description |
+|-----------|--------|-------------|
+| `/api/genes?q=brca` | GET | Search genes by symbol or description |
+| `/api/analyze` | POST | Analyze a DNA sequence (GC%, ORF, reverse complement) |
+| `/api/jobs` | GET | List existing analysis jobs |
+| `/api/jobs` | POST | Create a new analysis job |
+
+---
+
+## Ideas for Extension
+
+- Add database support (SQLite or PostgreSQL)
+- Implement background job processing
+- Support FASTA file uploads
+- Visualize ORFs or GC content graphs in the frontend
+- Containerize with Docker and use GitHub Actions for CI
+
+---
+
+## License
+
+MIT License © 2025 Bio Next Genomics
+
+---
+
+**Author:** Bio Next Genomics Team  
+**Technologies:** FastAPI, HTML, CSS, JavaScript  
+**Purpose:** Demonstrate clean and documented full-stack code for bioinformatics use cases.
