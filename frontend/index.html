@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <title>Bio Next Genomics – דמו</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Bio Next Genomics</h1>
+      <p>דמו פרונט-אנד שמדבר עם שרת FastAPI</p>
+    </header>
+
+    <main>
+      <section class="card">
+        <h2>חיפוש גנים</h2>
+        <input id="geneQuery" placeholder="חפשו לפי סימול או תיאור (למשל BRCA)" />
+        <button id="searchGenesBtn">חפש</button>
+        <ul id="genesList"></ul>
+      </section>
+
+      <section class="card">
+        <h2>ניתוח רצף DNA</h2>
+        <textarea id="sequence" rows="4" placeholder="הדביקו רצף DNA הכולל A/C/G/T בלבד"></textarea>
+        <button id="analyzeBtn">נתח רצף</button>
+        <pre id="analysisResult"></pre>
+      </section>
+
+      <section class="card">
+        <h2>ניהול עבודות (Jobs)</h2>
+        <input id="jobName" placeholder="שם העבודה (תיאור ידידותי)" />
+        <textarea id="jobSequence" rows="3" placeholder="רצף DNA עבור המשימה"></textarea>
+        <button id="createJobBtn">צור עבודה</button>
+        <button id="refreshJobsBtn">רענן</button>
+        <ul id="jobsList"></ul>
+      </section>
+    </main>
+
+    <footer>
+      <small>דמו חינוכי – ניתן לשינוי והרחבה בסדנה</small>
+    </footer>
+
+    <script src="./script.js"></script>
+  </body>
+</html>

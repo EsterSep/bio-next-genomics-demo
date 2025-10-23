@@ -1,0 +1,38 @@
+[
+  {
+    "symbol": "BRCA1",
+    "species": "Homo sapiens",
+    "length_bp": 81189,
+    "description": "DNA repair associated gene"
+  },
+  {
+    "symbol": "TP53",
+    "species": "Homo sapiens",
+    "length_bp": 20449,
+    "description": "Tumor protein p53"
+  },
+  {
+    "symbol": "EGFR",
+    "species": "Homo sapiens",
+    "length_bp": 200000,
+    "description": "Epidermal growth factor receptor"
+  },
+  {
+    "symbol": "MYC",
+    "species": "Homo sapiens",
+    "length_bp": 100000,
+    "description": "Transcription factor c-Myc"
+  },
+  {
+    "symbol": "CFTR",
+    "species": "Homo sapiens",
+    "length_bp": 189000,
+    "description": "Cystic fibrosis transmembrane conductance regulator"
+  },
+  {
+    "symbol": "ACTB",
+    "species": "Homo sapiens",
+    "length_bp": 3500,
+    "description": "Beta-actin cytoskeletal gene"
+  }
+]
