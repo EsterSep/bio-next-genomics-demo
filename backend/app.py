@@ -90,8 +90,10 @@ def validate_dna(seq: str) -> Optional[str]:
 
 def reverse_complement(seq: str) -> str:
     """Compute the reverse-complement of a DNA sequence."""
-    comp = {"A": "T", "C": "G", "G": "C", "T": "A"}
-    return "".join(comp[b] for b in reversed(seq))
+    trans_table = str.maketrans("ATCGatcg", "TAGCtagc")
+    return seq.translate(trans_table)[::-1]
+    
+    
 
 
 def gc_content(seq: str) -> float:
@@ -200,3 +202,4 @@ def create_job(req: CreateJobRequest):
     )
     JOBS[job_id] = job.model_dump()
     return job
+
